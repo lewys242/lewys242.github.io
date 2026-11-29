@@ -45,7 +45,28 @@ window.SITE = {
         { titre: "Chapitre 5 — Automatisation et diagnostic", sections: ["Variables et premiers scripts shell", "Tâches planifiées", "Journaux du système", "Diagnostic d'un démarrage défaillant"] },
         { titre: "Conclusion, bibliographie et annexes", sections: ["Conclusion générale", "Bibliographie", "Annexe 1 — Tableau de synthèse des commandes Linux", "Annexe 2 — Liste de contrôle des compétences avant l'examen"] }
       ],
-      tds: []
+      tds: [
+        {
+          id: "td01",
+          titre: "TD n°1 — Synthèse du chapitre 1 : rôle d'un système d'exploitation",
+          publie: "2026-11-29",
+          remise: "",            // TD de synthèse non noté
+          duree: "1 h 30",
+          objectifs: [
+            "Distinguer le matériel, le noyau et l'espace utilisateur sur un vrai ordinateur",
+            "Observer des processus, leur PID et l'ordonnancement, puis arrêter un processus",
+            "Mesurer la mémoire vive, la mémoire virtuelle et repérer le système de fichiers",
+            "Découvrir le noyau de son téléphone et comparer Windows, Linux, macOS et Android"
+          ],
+          pdf: "docs/inf1312/td01.pdf?v=20261129k",
+          ressources: [
+            { label: "Support de cours — chapitre 1", url: "docs/inf1312/support-de-cours.pdf?v=20261129k" }
+          ],
+          errata: [],
+          corrige: null,
+          parametres: null
+        },
+      ]
     },
 
     /* ------------------------------------------------------------- */
@@ -72,6 +93,27 @@ window.SITE = {
         { titre: "Chapitre 5 — Scripts et journaux", sections: ["Scripts shell : variables, tests, boucles", "Fonctions et arguments", "Journalisation du système", "Analyse d'un incident à partir des journaux"] }
       ],
       tds: [
+        {
+          id: "td01",
+          titre: "TD n°1 — Synthèse du chapitre 1 : système de fichiers et commandes",
+          publie: "2026-11-29",
+          remise: "",            // TD de synthèse non noté
+          duree: "1 h 30",
+          objectifs: [
+            "Parler au shell : commande, option, argument, aide et raccourcis clavier",
+            "Se déplacer dans l'arborescence avec des chemins absolus et relatifs",
+            "Créer, copier, renommer et supprimer des fichiers et des dossiers",
+            "Lire un fichier, rediriger un résultat et enchaîner des commandes",
+            "Chercher un mot avec grep et un fichier avec find"
+          ],
+          pdf: "docs/inf2211/td01.pdf?v=20261129k",
+          ressources: [
+            { label: "Support de cours — chapitre 1", url: "docs/inf2211/support-de-cours.pdf?v=20261129k" }
+          ],
+          errata: [],
+          corrige: null,
+          parametres: null
+        },
         /* MODÈLE DE TD — copier ce bloc (sans les lignes de commentaire) pour publier un TD :
         {
           id: "td01",
