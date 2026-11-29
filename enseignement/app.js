@@ -52,21 +52,24 @@ function accueil() {
   document.title = "Cours et TD — " + EC.sigle;
   $("head").innerHTML = `<div class="top"><div>
     <p class="crumb">${esc(EC.nom)}</p>
-    <h1>Cours et travaux dirigés — ${esc(EC.sigle)}</h1>
+    <h1>Espaces des classes — ${esc(EC.sigle)}</h1>
     <p class="lead" style="margin-bottom:10px">${esc(E.nom)}, ${esc(E.titre)}</p>
-    <p class="lead">Chaque sujet de TD porte un QR code. Scannez-le pour retrouver ici l'énoncé à jour, les ressources, les corrections d'énoncé et, après la date de remise, le corrigé.</p>
-    <form class="search" id="f"><input id="q" type="search" placeholder="Rechercher un cours ou un TD" aria-label="Rechercher un cours ou un TD"></form>
+    <p class="lead">Scannez le QR code de votre classe pour arriver directement dans votre espace : support de cours, sujets de TD, ressources et corrigés.</p>
+    <form class="search" id="f"><input id="q" type="search" placeholder="Rechercher une classe, un cours ou un TD" aria-label="Rechercher une classe, un cours ou un TD"></form>
   </div>${illu}</div>`;
   const draw = q => {
     q = q.toLowerCase().trim();
-    const list = S.cours.filter(c => !q || [c.code,c.titre,c.resume,...c.tds.map(t=>t.titre)].join(" ").toLowerCase().includes(q));
-    $("main").innerHTML = `<h2>Mes cours</h2>` + (list.length ? `<div class="grid">${list.map(c => `
+    const list = S.cours.filter(c => !q || [c.niveau,c.code,c.titre,c.resume,...c.tds.map(t=>t.titre)].join(" ").toLowerCase().includes(q));
+    let mien = null; try { mien = S.cours.find(c => c.id === localStorage.getItem("classe")); } catch {}
+    const retour = mien && !q ? `<a class="fiche retour" href="#${esc(mien.id)}"><div class="cote">Votre classe</div><h3>Retourner à l'espace ${esc(mien.niveau)} — ${esc(mien.code)}</h3></a>` : "";
+    $("main").innerHTML = retour + `<h2>Choisissez votre classe</h2>` + (list.length ? `<div class="grid">${list.map(c => `
       <a class="fiche" href="#${esc(c.id)}">
-        <div class="cote">${esc(c.code)} · ${esc(c.niveau)}</div>
+        <div class="classe">${esc(c.niveau)}</div>
+        <div class="cote">${esc(c.code)}</div>
         <h3>${esc(c.titre)}</h3>
         <p class="meta">${esc(c.resume)}</p>
         <div class="tags"><span class="tag">${(n => n ? n + " TD" : "TD à venir")(c.tds.filter(t => !t.publie || today() >= t.publie).length)}</span></div>
-      </a>`).join("")}</div>` : `<p class="vide">Aucun cours ne correspond à « ${esc(q)} ».</p>`);
+      </a>`).join("")}</div>` : `<p class="vide">Aucune classe ne correspond à « ${esc(q)} ».</p>`);
   };
   $("f").onsubmit = e => e.preventDefault();
   $("q").oninput = e => draw(e.target.value);
@@ -74,10 +77,13 @@ function accueil() {
 }
 
 function cours(c) {
-  document.title = c.code + " — " + c.titre;
+  document.title = c.niveau + " — " + c.code + " — " + EC.sigle;
+  try { localStorage.setItem("classe", c.id); } catch {}
+  const url = S.baseUrl + "#" + c.id;
   const tdsVis = (c.tds || []).filter(t => !t.publie || today() >= t.publie);
-  $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)} — tous les cours</a> › ${esc(c.code)}</p>
-    <h1>${esc(c.titre)}</h1><p class="lead">${esc(c.resume)}</p>
+  $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)}</a> › Espace ${esc(c.niveau)}</p>
+    <div class="cote" style="color:#fff;opacity:.85">Espace de la classe · ${esc(c.niveau)}</div>
+    <h1>${esc(c.code)} — ${esc(c.titre)}</h1><p class="lead">${esc(c.resume)}</p>
     <div class="tags">${[c.code,c.niveau,c.semestre,c.environnement].filter(Boolean).map(e=>`<span class="tag" style="background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.25)">${esc(e)}</span>`).join("")}</div>`;
   const tds = `<div class="box"><h2>Travaux dirigés et missions de TP</h2>` + (tdsVis.length ? `<div style="display:grid;gap:14px">${tdsVis.map(t => `
     <a class="fiche td-row" href="#${esc(c.id)}-${esc(t.id)}">
@@ -93,13 +99,18 @@ function cours(c) {
     ${c.objectif ? `<p style="margin:0">${esc(c.objectif)}</p>` : ""}
     ${c.volume ? `<h3 style="font-size:16px;margin:16px 0 6px">Volume horaire</h3><p style="margin:0">${esc(c.volume)}</p>` : ""}
     ${liste("Prérequis", c.prerequis)}${liste("Évaluation", c.evaluation)}</div>` : "";
-  $("main").innerHTML = `<div class="cols"><div>${tds}${plan}</div><aside>${support}${fiche}</aside></div>`;
+  const qrBox = `<div class="box"><h2>QR code de la classe</h2><div class="qr">${qrSvg(url)}</div>
+    <p class="url">${esc(url)}</p>
+    <div class="btns">${c.affiche ? `<a class="btn" href="${esc(c.affiche)}">Affiche à imprimer (PDF)</a>` : ""}<button class="btn alt" id="cu">Copier le lien</button></div>
+    <p class="note">Le même QR code figure sur la couverture du support de cours. Le lien peut aussi être partagé dans le groupe de la classe.</p></div>`;
+  $("main").innerHTML = `<div class="cols"><div>${tds}${plan}</div><aside>${support}${qrBox}${fiche}</aside></div>`;
+  $("cu").onclick = () => copy(url, "Lien de la classe copié");
 }
 
 function td(c, t) {
   const url = tdUrl(c, t), code = `${c.code}-${t.id.toUpperCase()}`, ok = today() >= (t.corrige?.date || "9999");
   document.title = code + " — " + t.titre;
-  $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)} — tous les cours</a> › <a href="#${esc(c.id)}">${esc(c.code)}</a> › ${esc(t.id.toUpperCase())}</p>
+  $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)}</a> › <a href="#${esc(c.id)}">Espace ${esc(c.niveau)} (${esc(c.code)})</a> › ${esc(t.id.toUpperCase())}</p>
     <div class="cote" style="color:#fff;opacity:.85">${esc(code)}</div>
     <h1>${esc(t.titre)}</h1>
     <div class="dates"><div>Publié le<strong>${fdate(t.publie)}</strong></div><div>À rendre le<strong>${fdate(t.remise)}</strong></div><div>Durée<strong>${esc(t.duree || "—")}</strong></div></div>`;

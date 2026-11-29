@@ -40,3 +40,8 @@ tes autres établissements. Les remplir seulement si tu acceptes ce risque.
 ## Limite à connaître
 Le dépôt GitHub est public : une personne qui explore le dépôt sur github.com peut voir les deux dossiers.
 Un étudiant qui suit simplement ses QR codes et son lien ne voit que son école.
+
+## Après chaque modification (forcer la mise à jour chez les étudiants)
+Dans `esgae/index.html` (ou `ulc/index.html`), changer le numéro `?v=...` présent sur les 4 lignes
+`style.css`, `qrcode.js`, `data.js` et `app.js` (par exemple `?v=20261129b` → `?v=20261205a`).
+Sans cela, un navigateur peut afficher l'ancienne version pendant une dizaine de minutes.
