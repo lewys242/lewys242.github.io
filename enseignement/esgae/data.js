@@ -131,9 +131,10 @@ window.SITE = {
           ],
           pdf: "docs/clc3111/tp1.pdf",
           ressources: [
-            { label: "Ubuntu Server 24.04 LTS (image ISO)", url: "https://ubuntu.com/download/server" },
-            { label: "VirtualBox", url: "https://www.virtualbox.org/wiki/Downloads" },
-            { label: "Documentation k3s", url: "https://docs.k3s.io/" },
+            { label: "Prérequis 1 — VirtualBox 7 (lien « Windows hosts »)", url: "https://www.virtualbox.org/wiki/Downloads" },
+            { label: "Prérequis 2 — Ubuntu Server 24.04 LTS (image ISO, 2,7 Go)", url: "https://ubuntu.com/download/server" },
+            { label: "k3s v1.37.1+k3s1 — fichiers téléchargés dans la VM à l'étape 0.6", url: "https://github.com/k3s-io/k3s/releases/tag/v1.37.1%2Bk3s1" },
+            { label: "Documentation k3s — installation à partir des images", url: "https://docs.k3s.io/installation/airgap" },
             { label: "Documentation Kubernetes en français", url: "https://kubernetes.io/fr/docs/" }
           ],
           errata: [],
