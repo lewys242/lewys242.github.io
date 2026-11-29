@@ -1,7 +1,6 @@
 /* =====================================================================
    ESPACE ESGAE — seul fichier à modifier pour cette école.
    Ne jamais mentionner une autre école dans ce fichier.
-   Les TD d'INF2211 ci-dessous sont des EXEMPLES à remplacer.
    ===================================================================== */
 window.SITE = {
   // Adresse publique de cet espace (sert à fabriquer les QR codes)
@@ -22,110 +21,96 @@ window.SITE = {
   },
 
   cours: [
+    /* ------------------------------------------------------------- */
+    {
+      id: "inf1312",
+      code: "INF1312",
+      titre: "Système d'exploitation et initiation à Linux",
+      niveau: "Licence 1",
+      semestre: "Semestre 1",
+      environnement: "",
+      resume: "Comprendre les fonctions d'un système d'exploitation moderne et maîtriser l'utilisation fondamentale d'un poste Linux.",
+      objectif: "Permettre à l'étudiant de comprendre les fonctions d'un système d'exploitation moderne et de maîtriser l'utilisation fondamentale d'un poste Linux : installation, configuration, ligne de commande, gestion des utilisateurs et des processus.",
+      prerequis: [],
+      volume: "",
+      evaluation: [],
+      chapitres: [
+        { titre: "Introduction — Historique des systèmes d'exploitation et de Linux", sections: ["Des origines aux systèmes multitâches et multiutilisateurs", "UNIX, GNU et le logiciel libre", "Le noyau Linux, Debian et Ubuntu", "Les systèmes d'exploitation contemporains"] },
+        { titre: "Chapitre 1 — Rôle d'un système d'exploitation", sections: ["Couches matérielles, noyau et espace utilisateur", "Processus et ordonnancement", "Mémoire et fichiers", "Panorama : Windows, Linux, macOS et Android"] },
+        { titre: "Chapitre 2 — Installation et prise en main de Linux", sections: ["Distribution et choix", "Installation et partitionnement", "Environnements de bureau", "Gestion des paquets"] },
+        { titre: "Chapitre 3 — Ligne de commande sous Linux", sections: ["Arborescence normalisée", "Navigation et manipulation de fichiers", "Redirections, tubes et filtres", "Recherche et traitement de texte"] },
+        { titre: "Chapitre 4 — Utilisateurs, droits et processus", sections: ["Comptes et groupes", "Permissions et propriétaires", "Élévation de privilèges", "Surveillance des processus"] },
+        { titre: "Chapitre 5 — Automatisation et diagnostic", sections: ["Variables et premiers scripts shell", "Tâches planifiées", "Journaux du système", "Diagnostic d'un démarrage défaillant"] }
+      ],
+      tds: []
+    },
+
+    /* ------------------------------------------------------------- */
     {
       id: "inf2211",
       code: "INF2211",
-      titre: "Administration des systèmes Linux",
+      titre: "Administration Linux",
       niveau: "Licence 2",
+      semestre: "Semestre 3",
       environnement: "Debian 13 arm64 (netinst)",
-      resume: "Installer, configurer et administrer un serveur Debian : comptes, droits, services, réseau et SSH.",
+      resume: "Administrer un système GNU/Linux en ligne de commande : comptes, droits, services, réseau, scripts et journaux.",
+      objectif: "Rendre l'étudiant capable d'administrer un système GNU/Linux en ligne de commande et d'acquérir le socle indispensable aux travaux de déploiement et d'intégration continue du cycle.",
+      prerequis: ["INF1312 Système d'exploitation et initiation à Linux", "INF1212 Introduction aux réseaux informatiques"],
+      volume: "CM 8 h · TD 4 h · TP 14 h · TPE 4 h — 3 crédits",
+      evaluation: ["Participation et cahier de laboratoire : 10 %", "Contrôle continu : 15 %", "Travaux pratiques notés et projet : 35 %", "Examen final, écrit et pratique sur machine : 40 %"],
+      chapitres: [
+        { titre: "Introduction générale", sections: ["Qu'est-ce qu'un système d'exploitation", "Historique et genèse de Linux", "Notions de noyau et de distribution"] },
+        { titre: "Chapitre 1 — Système de fichiers et commandes", sections: ["Le shell et la ligne de commande", "Arborescence normalisée", "Commandes de navigation et de manipulation", "Redirections, tubes et filtres", "Recherche et traitement de texte"] },
+        { titre: "Chapitre 2 — Utilisateurs, groupes et permissions", sections: ["Comptes et groupes", "Permissions, propriétaires et bits spéciaux", "Listes de contrôle d'accès (ACL)", "Élévation de privilèges et sudo"] },
+        { titre: "Chapitre 3 — Processus, services et paquets", sections: ["Processus et signaux", "Gestionnaire de services (systemd)", "Gestion des paquets", "Tâches planifiées"] },
+        { titre: "Chapitre 4 — Réseau et services courants", sections: ["Configuration réseau", "Serveur SSH et accès par clés", "Serveur Web et serveur de fichiers", "Pare-feu local"] },
+        { titre: "Chapitre 5 — Scripts et journaux", sections: ["Scripts shell : variables, tests, boucles", "Fonctions et arguments", "Journalisation du système", "Analyse d'un incident à partir des journaux"] }
+      ],
       tds: [
+        /* MODÈLE DE TD — copier ce bloc (sans les lignes de commentaire) pour publier un TD :
         {
           id: "td01",
-          titre: "Installation de Debian 13 et premiers pas",
-          publie: "2026-11-30",
-          remise: "2026-12-07",
+          titre: "Mission de TP — Système de fichiers et commandes",
+          publie: "2026-12-01",
+          remise: "2026-12-08",
           duree: "3 h",
-          objectifs: [
-            "Installer Debian 13 netinst sur une machine virtuelle arm64",
-            "Se repérer dans l'arborescence et le shell",
-            "Mettre à jour le système avec apt"
-          ],
+          objectifs: ["...", "..."],
           pdf: "docs/inf2211/td01.pdf",
-          ressources: [
-            { label: "Image Debian 13 netinst arm64", url: "https://www.debian.org/distrib/netinst" },
-            { label: "Manuel d'installation Debian", url: "https://www.debian.org/releases/stable/installmanual" }
-          ],
+          ressources: [ { label: "...", url: "https://..." } ],
           errata: [],
-          corrige: { date: "2026-12-08", url: "docs/inf2211/td01-corrige.pdf" },
-          parametres: null
-        },
-        {
-          id: "td02",
-          titre: "Utilisateurs, groupes et droits",
-          publie: "2026-12-07",
-          remise: "2026-12-14",
-          duree: "3 h",
-          objectifs: [
-            "Créer des comptes et des groupes",
-            "Appliquer les droits rwx, chmod, chown",
-            "Configurer sudo pour un groupe"
-          ],
-          pdf: "docs/inf2211/td02.pdf",
-          ressources: [],
-          errata: [
-            { date: "2026-12-08", texte: "Exercice 3, question 2 : lire « groupe admins » et non « groupe admin »." }
-          ],
-          corrige: { date: "2026-12-15", url: "docs/inf2211/td02-corrige.pdf" },
-          parametres: [
-            { label: "Utilisateur principal", modele: "etu{n}" },
-            { label: "Groupe projet", modele: "projet{n}" },
-            { label: "Répertoire partagé", modele: "/srv/partage-{n}" }
-          ]
-        },
-        {
-          id: "td03",
-          titre: "Configuration réseau statique et SSH",
-          publie: "2026-12-14",
-          remise: "2026-12-21",
-          duree: "4 h",
-          objectifs: [
-            "Configurer une adresse IP statique",
-            "Installer et sécuriser OpenSSH (clés, désactivation du mot de passe root)",
-            "Vérifier la connectivité avec ip, ping et ss"
-          ],
-          pdf: "docs/inf2211/td03.pdf",
-          ressources: [
-            { label: "Debian — configuration réseau", url: "https://wiki.debian.org/NetworkConfiguration" }
-          ],
-          errata: [],
-          corrige: { date: "2026-12-22", url: "docs/inf2211/td03-corrige.pdf" },
+          corrige: { date: "2026-12-09", url: "docs/inf2211/td01-corrige.pdf" },
           parametres: [
             { label: "Réseau", modele: "10.{n}.0.0/24" },
-            { label: "IP du serveur", modele: "10.{n}.0.10" },
-            { label: "Passerelle", modele: "10.{n}.0.1" },
-            { label: "Nom d'hôte", modele: "srv-{n}" },
-            { label: "Port SSH", modele: "22{n2}" }
+            { label: "Nom d'hôte", modele: "srv-{n}" }
           ]
-        }
+        },
+        */
       ]
     },
+
+    /* ------------------------------------------------------------- */
     {
       id: "clc3111",
       code: "CLC3111",
       titre: "Orchestration de conteneurs",
-      niveau: "Licence 3",
-      environnement: "Kubernetes",
-      resume: "Déployer et exploiter des applications conteneurisées avec Kubernetes.",
-      tds: []
-    },
-    // Les deux cours suivants : à garder ici seulement s'ils sont dispensés à l'ESGAE
-    {
-      id: "virtcloud",
-      code: "L3",
-      titre: "Virtualisation des serveurs et cloud computing avancé",
-      niveau: "Licence 3",
-      environnement: "",
-      resume: "Hyperviseurs, virtualisation de serveurs et services cloud.",
-      tds: []
-    },
-    {
-      id: "secinfra",
-      code: "L3",
-      titre: "Sécurité et maintenance des infrastructures physiques",
-      niveau: "Licence 3",
-      environnement: "",
-      resume: "Salles serveurs, énergie, câblage, maintenance préventive et sécurité physique.",
+      niveau: "Licence 3 — parcours DevOps",
+      semestre: "",
+      environnement: "Cluster k3s (2 machines virtuelles)",
+      resume: "Déployer, exposer, configurer et exploiter des applications conteneurisées sur Kubernetes, puis automatiser l'infrastructure.",
+      objectif: "Rendre l'étudiant capable de déployer, d'exposer, de configurer et d'exploiter des applications conteneurisées sur un cluster Kubernetes, puis d'automatiser la création de l'infrastructure et les déploiements. Fil rouge : l'entreprise fictive « Congo Logistique », dont on déploie le site web et la base de données au fil des chapitres.",
+      prerequis: ["INF2211 Administration Linux", "Notions de virtualisation et de réseaux IP"],
+      volume: "",
+      evaluation: ["Participation et cahier de laboratoire : 10 %", "Contrôle continu : 15 %", "Travaux pratiques notés et projet : 35 %", "Examen final, écrit et pratique sur machine : 40 %"],
+      chapitres: [
+        { titre: "Chapitre 1 — Des conteneurs à l'orchestration", sections: ["Comprendre les conteneurs avant Kubernetes", "Le rôle de l'orchestrateur", "L'architecture d'un cluster Kubernetes", "kubectl, l'outil pour parler au cluster"] },
+        { titre: "Chapitre 2 — Déployer des applications", sections: ["Le Pod, la plus petite unité", "Écrire un fichier YAML", "Espaces de noms, étiquettes et sélecteurs", "ReplicaSet et Deployment"] },
+        { titre: "Chapitre 3 — Exposer les applications", sections: ["Le réseau des Pods", "Le Service et ses types", "Le DNS interne", "L'Ingress, la porte d'entrée web"] },
+        { titre: "Chapitre 4 — Configurer les applications", sections: ["La ConfigMap", "Le Secret", "Configuration par variables et par fichier", "Quand la configuration change"] },
+        { titre: "Chapitre 5 — Stockage persistant", sections: ["PV, PVC et StorageClass", "Une base MariaDB persistante", "Le StatefulSet", "Persistant ne veut pas dire sauvegardé"] },
+        { titre: "Chapitre 6 — Exploiter une application en production", sections: ["Ressources : réservations et limites", "Les sondes", "Mettre à jour sans couper le site", "La mise à l'échelle automatique (HPA)"] },
+        { titre: "Chapitre 7 — Outillage et diagnostic", sections: ["Helm, le gestionnaire de paquets", "Une méthode de diagnostic", "Les quatre commandes du diagnostic", "Les pannes courantes"] },
+        { titre: "Chapitre 8 — Automatiser l'infrastructure et les déploiements", sections: ["L'infrastructure décrite par le code", "Git, Terraform et Ansible", "La chaîne complète", "Déploiement continu et GitOps, en aperçu"] }
+      ],
       tds: []
     }
   ]

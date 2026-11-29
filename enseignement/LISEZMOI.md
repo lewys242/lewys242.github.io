@@ -17,6 +17,9 @@
 3. Faire un commit et un push. L'adresse du TD est `.../enseignement/esgae/#inf2211-td04`.
 4. Ouvrir cette page, cliquer sur « Copier le QR (SVG) » et coller le QR code dans l'en-tête du sujet Word.
 
+## Publication programmée
+Un TD reste invisible (liste et QR code) jusqu'à sa date `publie`. Tu peux donc l'ajouter à l'avance.
+
 ## Corriger un énoncé déjà distribué
 Ajouter une ligne dans `errata` du TD concerné : `{ date: "2026-12-10", texte: "..." }`.
 
