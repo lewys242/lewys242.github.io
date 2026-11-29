@@ -82,17 +82,18 @@ function cours(c) {
   const tds = `<div class="box"><h2>Travaux dirigés et missions de TP</h2>` + (tdsVis.length ? `<div style="display:grid;gap:14px">${tdsVis.map(t => `
     <a class="fiche td-row" href="#${esc(c.id)}-${esc(t.id)}">
       <div><div class="cote">${esc(c.code)}-${esc(t.id.toUpperCase())}</div><h3>${esc(t.titre)}</h3>
-      <p class="meta">${esc(t.duree)} · ${t.objectifs.length} objectifs${t.errata.length ? ` · <span style="color:var(--car)">${t.errata.length} correction d'énoncé</span>` : ""}</p></div>
+      <p class="meta">${[t.duree, t.objectifs.length + " objectifs"].filter(Boolean).map(esc).join(" · ")}${t.errata.length ? ` · <span style="color:var(--car)">${t.errata.length} correction d'énoncé</span>` : ""}</p></div>
       <div class="tampon">Remise<b>${fdate(t.remise)}</b></div>
     </a>`).join("")}</div>` : `<p class="vide" style="margin:0">Les sujets seront publiés ici au fil des séances.</p>`) + `</div>`;
   const plan = (c.chapitres || []).length ? `<div class="box"><h2>Plan du cours</h2>${c.chapitres.map(ch => `
     <details class="chap"><summary>${esc(ch.titre)}</summary><ul class="clean">${ch.sections.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details>`).join("")}</div>` : "";
   const liste = (t, xs) => xs && xs.length ? `<h3 style="font-size:16px;margin:16px 0 6px">${t}</h3><ul class="clean">${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const support = c.support ? `<div class="box"><h2>Support de cours</h2><p class="meta" style="margin-top:0">Le cours complet au format PDF, à lire en ligne ou à imprimer.</p><a class="btn" href="${esc(c.support)}">Télécharger le support (PDF)</a></div>` : "";
   const fiche = (c.objectif || c.volume || (c.prerequis||[]).length || (c.evaluation||[]).length) ? `<div class="box"><h2>Fiche du cours</h2>
     ${c.objectif ? `<p style="margin:0">${esc(c.objectif)}</p>` : ""}
     ${c.volume ? `<h3 style="font-size:16px;margin:16px 0 6px">Volume horaire</h3><p style="margin:0">${esc(c.volume)}</p>` : ""}
     ${liste("Prérequis", c.prerequis)}${liste("Évaluation", c.evaluation)}</div>` : "";
-  $("main").innerHTML = `<div class="cols"><div>${tds}${plan}</div><aside>${fiche}</aside></div>`;
+  $("main").innerHTML = `<div class="cols"><div>${tds}${plan}</div><aside>${support}${fiche}</aside></div>`;
 }
 
 function td(c, t) {
@@ -101,7 +102,7 @@ function td(c, t) {
   $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)} — tous les cours</a> › <a href="#${esc(c.id)}">${esc(c.code)}</a> › ${esc(t.id.toUpperCase())}</p>
     <div class="cote" style="color:#fff;opacity:.85">${esc(code)}</div>
     <h1>${esc(t.titre)}</h1>
-    <div class="dates"><div>Publié le<strong>${fdate(t.publie)}</strong></div><div>À rendre le<strong>${fdate(t.remise)}</strong></div><div>Durée<strong>${esc(t.duree)}</strong></div></div>`;
+    <div class="dates"><div>Publié le<strong>${fdate(t.publie)}</strong></div><div>À rendre le<strong>${fdate(t.remise)}</strong></div><div>Durée<strong>${esc(t.duree || "—")}</strong></div></div>`;
   const params = t.parametres ? `<div class="box param"><h2>Mes paramètres personnels</h2>
     <p class="meta" style="margin-top:0">Chaque étudiant a ses propres valeurs. Entrez votre matricule et utilisez exactement celles-ci dans le TD.</p>
     <label for="mat">Matricule</label><input id="mat" inputmode="text" autocomplete="off" placeholder="ex. 2024-087">

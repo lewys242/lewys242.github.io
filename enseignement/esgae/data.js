@@ -30,17 +30,19 @@ window.SITE = {
       semestre: "Semestre 1",
       environnement: "",
       resume: "Comprendre les fonctions d'un système d'exploitation moderne et maîtriser l'utilisation fondamentale d'un poste Linux.",
+      support: "docs/inf1312/support-de-cours.pdf",
       objectif: "Permettre à l'étudiant de comprendre les fonctions d'un système d'exploitation moderne et de maîtriser l'utilisation fondamentale d'un poste Linux : installation, configuration, ligne de commande, gestion des utilisateurs et des processus.",
       prerequis: [],
       volume: "",
-      evaluation: [],
+      evaluation: ["Devoirs et participation en classe : 10 %", "Contrôle continu : 20 %", "Travaux pratiques et projet : 20 %", "Examen final, écrit et pratique : 50 %"],
       chapitres: [
         { titre: "Introduction — Historique des systèmes d'exploitation et de Linux", sections: ["Des origines aux systèmes multitâches et multiutilisateurs", "UNIX, GNU et le logiciel libre", "Le noyau Linux, Debian et Ubuntu", "Les systèmes d'exploitation contemporains"] },
         { titre: "Chapitre 1 — Rôle d'un système d'exploitation", sections: ["Couches matérielles, noyau et espace utilisateur", "Processus et ordonnancement", "Mémoire et fichiers", "Panorama : Windows, Linux, macOS et Android"] },
         { titre: "Chapitre 2 — Installation et prise en main de Linux", sections: ["Distribution et choix", "Installation et partitionnement", "Environnements de bureau", "Gestion des paquets"] },
         { titre: "Chapitre 3 — Ligne de commande sous Linux", sections: ["Arborescence normalisée", "Navigation et manipulation de fichiers", "Redirections, tubes et filtres", "Recherche et traitement de texte"] },
         { titre: "Chapitre 4 — Utilisateurs, droits et processus", sections: ["Comptes et groupes", "Permissions et propriétaires", "Élévation de privilèges", "Surveillance des processus"] },
-        { titre: "Chapitre 5 — Automatisation et diagnostic", sections: ["Variables et premiers scripts shell", "Tâches planifiées", "Journaux du système", "Diagnostic d'un démarrage défaillant"] }
+        { titre: "Chapitre 5 — Automatisation et diagnostic", sections: ["Variables et premiers scripts shell", "Tâches planifiées", "Journaux du système", "Diagnostic d'un démarrage défaillant"] },
+        { titre: "Conclusion, bibliographie et annexes", sections: ["Conclusion générale", "Bibliographie", "Annexe 1 — Tableau de synthèse des commandes Linux", "Annexe 2 — Liste de contrôle des compétences avant l'examen"] }
       ],
       tds: []
     },
@@ -54,6 +56,7 @@ window.SITE = {
       semestre: "Semestre 3",
       environnement: "Debian 13 arm64 (netinst)",
       resume: "Administrer un système GNU/Linux en ligne de commande : comptes, droits, services, réseau, scripts et journaux.",
+      support: "docs/inf2211/support-de-cours.pdf",
       objectif: "Rendre l'étudiant capable d'administrer un système GNU/Linux en ligne de commande et d'acquérir le socle indispensable aux travaux de déploiement et d'intégration continue du cycle.",
       prerequis: ["INF1312 Système d'exploitation et initiation à Linux", "INF1212 Introduction aux réseaux informatiques"],
       volume: "CM 8 h · TD 4 h · TP 14 h · TPE 4 h — 3 crédits",
@@ -97,6 +100,7 @@ window.SITE = {
       semestre: "",
       environnement: "Cluster k3s (2 machines virtuelles)",
       resume: "Déployer, exposer, configurer et exploiter des applications conteneurisées sur Kubernetes, puis automatiser l'infrastructure.",
+      support: "docs/clc3111/support-de-cours.pdf",
       objectif: "Rendre l'étudiant capable de déployer, d'exposer, de configurer et d'exploiter des applications conteneurisées sur un cluster Kubernetes, puis d'automatiser la création de l'infrastructure et les déploiements. Fil rouge : l'entreprise fictive « Congo Logistique », dont on déploie le site web et la base de données au fil des chapitres.",
       prerequis: ["INF2211 Administration Linux", "Notions de virtualisation et de réseaux IP"],
       volume: "",
