@@ -1,18 +1,24 @@
 /* =====================================================================
-   CONTENU DU SITE — c'est le seul fichier à modifier pour ajouter
-   un cours, un TD, un errata ou publier un corrigé.
+   ESPACE ESGAE — seul fichier à modifier pour cette école.
+   Ne jamais mentionner une autre école dans ce fichier.
    Les TD d'INF2211 ci-dessous sont des EXEMPLES à remplacer.
    ===================================================================== */
 window.SITE = {
-  // Adresse publique de cette section (sert à fabriquer les QR codes)
-  baseUrl: "https://lewys242.github.io/enseignement/",
+  // Adresse publique de cet espace (sert à fabriquer les QR codes)
+  baseUrl: "https://lewys242.github.io/enseignement/esgae/",
+
+  ecole: {
+    sigle: "ESGAE",
+    nom: "École Supérieure de Gestion et d'Administration des Entreprises"
+  },
 
   enseignant: {
     nom: "Clevy AMEGBOH",
     titre: "Ingénieur systèmes et réseaux — Enseignant",
     email: "amegbohclevy1@gmail.com",
-    linkedin: "https://www.linkedin.com/in/clevy-amegboh-5793b8251/",
-    portfolio: "https://lewys242.github.io/"
+    // Laisser vide ("") pour ne pas afficher le lien
+    linkedin: "",
+    portfolio: ""
   },
 
   cours: [
@@ -21,7 +27,6 @@ window.SITE = {
       code: "INF2211",
       titre: "Administration des systèmes Linux",
       niveau: "Licence 2",
-      ecoles: ["ESGAE", "ULC"],
       environnement: "Debian 13 arm64 (netinst)",
       resume: "Installer, configurer et administrer un serveur Debian : comptes, droits, services, réseau et SSH.",
       tds: [
@@ -96,31 +101,20 @@ window.SITE = {
       ]
     },
     {
-      id: "admreseau",
-      code: "MIAGE",
-      titre: "Administration réseaux sous Linux",
-      niveau: "Licence",
-      ecoles: ["ULC"],
-      environnement: "Debian 13",
-      resume: "Services réseau sous Linux : adressage, routage, DHCP, DNS, pare-feu.",
-      tds: []
-    },
-    {
       id: "clc3111",
       code: "CLC3111",
       titre: "Orchestration de conteneurs",
       niveau: "Licence 3",
-      ecoles: ["ESGAE"],
       environnement: "Kubernetes",
       resume: "Déployer et exploiter des applications conteneurisées avec Kubernetes.",
       tds: []
     },
+    // Les deux cours suivants : à garder ici seulement s'ils sont dispensés à l'ESGAE
     {
       id: "virtcloud",
       code: "L3",
       titre: "Virtualisation des serveurs et cloud computing avancé",
       niveau: "Licence 3",
-      ecoles: [],
       environnement: "",
       resume: "Hyperviseurs, virtualisation de serveurs et services cloud.",
       tds: []
@@ -130,7 +124,6 @@ window.SITE = {
       code: "L3",
       titre: "Sécurité et maintenance des infrastructures physiques",
       niveau: "Licence 3",
-      ecoles: [],
       environnement: "",
       resume: "Salles serveurs, énergie, câblage, maintenance préventive et sécurité physique.",
       tds: []

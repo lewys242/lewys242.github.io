@@ -1,5 +1,5 @@
 {
-const S = window.SITE, E = S.enseignant;
+const S = window.SITE, E = S.enseignant, EC = S.ecole;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 const mois = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
@@ -45,26 +45,27 @@ function numero(mat) {
   return { n, n2: String(n % 100).padStart(2, "0") };
 }
 
-const foot = () => `<span>${esc(E.nom)} — ${esc(E.titre)}</span>
-<span>${esc(E.email)} · <a href="${esc(E.linkedin)}">LinkedIn</a> · <a href="${esc(E.portfolio)}">Portfolio</a></span>`;
+const liens = () => [esc(E.email), E.linkedin && `<a href="${esc(E.linkedin)}">LinkedIn</a>`, E.portfolio && `<a href="${esc(E.portfolio)}">Portfolio</a>`].filter(Boolean).join(" · ");
+const foot = () => `<span>${esc(E.nom)} — ${esc(E.titre)} · ${esc(EC.sigle)}</span><span>${liens()}</span>`;
 
 function accueil() {
-  document.title = "Cours et TD — " + E.nom;
+  document.title = "Cours et TD — " + EC.sigle;
   $("head").innerHTML = `<div class="top"><div>
-    <p class="crumb">${esc(E.titre)}</p>
-    <h1>Cours et travaux dirigés de ${esc(E.nom)}</h1>
+    <p class="crumb">${esc(EC.nom)}</p>
+    <h1>Cours et travaux dirigés — ${esc(EC.sigle)}</h1>
+    <p class="lead" style="margin-bottom:10px">${esc(E.nom)}, ${esc(E.titre)}</p>
     <p class="lead">Chaque sujet de TD porte un QR code. Scannez-le pour retrouver ici l'énoncé à jour, les ressources, les corrections d'énoncé et, après la date de remise, le corrigé.</p>
     <form class="search" id="f"><input id="q" type="search" placeholder="Rechercher un cours ou un TD" aria-label="Rechercher un cours ou un TD"></form>
   </div>${illu}</div>`;
   const draw = q => {
     q = q.toLowerCase().trim();
-    const list = S.cours.filter(c => !q || [c.code,c.titre,c.resume,...c.ecoles,...c.tds.map(t=>t.titre)].join(" ").toLowerCase().includes(q));
+    const list = S.cours.filter(c => !q || [c.code,c.titre,c.resume,...c.tds.map(t=>t.titre)].join(" ").toLowerCase().includes(q));
     $("main").innerHTML = `<h2>Mes cours</h2>` + (list.length ? `<div class="grid">${list.map(c => `
       <a class="fiche" href="#${esc(c.id)}">
         <div class="cote">${esc(c.code)} · ${esc(c.niveau)}</div>
         <h3>${esc(c.titre)}</h3>
         <p class="meta">${esc(c.resume)}</p>
-        <div class="tags">${c.ecoles.map(e=>`<span class="tag">${esc(e)}</span>`).join("")}<span class="tag">${c.tds.length ? c.tds.length + " TD" : "TD à venir"}</span></div>
+        <div class="tags"><span class="tag">${c.tds.length ? c.tds.length + " TD" : "TD à venir"}</span></div>
       </a>`).join("")}</div>` : `<p class="vide">Aucun cours ne correspond à « ${esc(q)} ».</p>`);
   };
   $("f").onsubmit = e => e.preventDefault();
@@ -74,9 +75,9 @@ function accueil() {
 
 function cours(c) {
   document.title = c.titre + " — " + E.nom;
-  $("head").innerHTML = `<p class="crumb"><a href="#">Tous les cours</a> › ${esc(c.code)}</p>
+  $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)} — tous les cours</a> › ${esc(c.code)}</p>
     <h1>${esc(c.titre)}</h1><p class="lead">${esc(c.resume)}</p>
-    <div class="tags">${[c.niveau,...c.ecoles,c.environnement].filter(Boolean).map(e=>`<span class="tag" style="background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.25)">${esc(e)}</span>`).join("")}</div>`;
+    <div class="tags">${[c.niveau,c.environnement].filter(Boolean).map(e=>`<span class="tag" style="background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.25)">${esc(e)}</span>`).join("")}</div>`;
   $("main").innerHTML = `<h2>Travaux dirigés</h2>` + (c.tds.length ? `<div style="display:grid;gap:14px">${c.tds.map((t,i) => `
     <a class="fiche td-row" href="#${esc(c.id)}-${esc(t.id)}">
       <div><div class="cote">${esc(c.code)}-${esc(t.id.toUpperCase())}</div><h3>${esc(t.titre)}</h3>
@@ -88,7 +89,7 @@ function cours(c) {
 function td(c, t) {
   const url = tdUrl(c, t), code = `${c.code}-${t.id.toUpperCase()}`, ok = today() >= (t.corrige?.date || "9999");
   document.title = code + " — " + t.titre;
-  $("head").innerHTML = `<p class="crumb"><a href="#">Tous les cours</a> › <a href="#${esc(c.id)}">${esc(c.code)}</a> › ${esc(t.id.toUpperCase())}</p>
+  $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)} — tous les cours</a> › <a href="#${esc(c.id)}">${esc(c.code)}</a> › ${esc(t.id.toUpperCase())}</p>
     <div class="cote" style="color:#fff;opacity:.85">${esc(code)}</div>
     <h1>${esc(t.titre)}</h1>
     <div class="dates"><div>Publié le<strong>${fdate(t.publie)}</strong></div><div>À rendre le<strong>${fdate(t.remise)}</strong></div><div>Durée<strong>${esc(t.duree)}</strong></div></div>`;
@@ -108,7 +109,7 @@ function td(c, t) {
       <p class="url">${esc(url)}</p>
       <div class="btns"><button class="btn" id="cu">Copier le lien</button><button class="btn alt" id="cs">Copier le QR (SVG)</button></div>
       <p class="note">À placer dans l'en-tête du sujet imprimé.</p></div>
-    <div class="box"><h2>Contact</h2><p style="margin:0">${esc(E.nom)}<br>${esc(E.email)}<br><a href="${esc(E.linkedin)}">LinkedIn</a></p></div>
+    <div class="box"><h2>Contact</h2><p style="margin:0">${esc(E.nom)}<br>${liens().replaceAll(" · ","<br>")}</p></div>
   </aside></div>`;
   $("cu").onclick = () => copy(url, "Lien copié");
   $("cs").onclick = () => copy(qrSvg(url), "QR code copié en SVG");
