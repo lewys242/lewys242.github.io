@@ -121,20 +121,22 @@ window.SITE = {
           titre: "TP n°1 — Prendre en main un cluster Kubernetes",
           publie: "2026-11-29",
           remise: "",            // date de remise du compte rendu, ex. "2026-12-10"
-          duree: "",             // ex. "4 h"
+          duree: "1 h 30 en salle + suite à la maison",
           objectifs: [
-            "Vérifier qu'un cluster Kubernetes fonctionne",
-            "Savoir à quel cluster vous parlez (le contexte)",
+            "Installer un cluster Kubernetes de 2 machines avec k3s (PC Windows ou Mac)",
+            "Vérifier le cluster et savoir à quel cluster on parle (le contexte)",
             "Retrouver les composants du cluster vus en cours",
-            "Lancer une petite application de test",
-            "Observer la réconciliation : Kubernetes corrige seul l'écart entre ce qu'on veut et ce qui existe"
+            "Observer la réconciliation : Kubernetes corrige seul l'écart entre ce qu'on veut et ce qui existe",
+            "Publier le site Congo Logistique et le voir dans le navigateur"
           ],
           pdf: "docs/clc3111/tp1.pdf",
           ressources: [
-            { label: "Prérequis 1 — VirtualBox 7 (lien « Windows hosts »)", url: "https://www.virtualbox.org/wiki/Downloads" },
-            { label: "Prérequis 2 — Ubuntu Server 24.04 LTS (image ISO, 2,7 Go)", url: "https://ubuntu.com/download/server" },
+            { label: "PC Windows — VirtualBox 7 (lien « Windows hosts »)", url: "https://www.virtualbox.org/wiki/Downloads" },
+            { label: "PC Windows — Ubuntu Server LTS (image ISO)", url: "https://ubuntu.com/download/server" },
+            { label: "Mac — UTM", url: "https://mac.getutm.app" },
+            { label: "Mac — Ubuntu Server LTS pour ARM (image ISO)", url: "https://ubuntu.com/download/server/arm" },
             { label: "k3s v1.37.1+k3s1 — fichiers téléchargés dans la VM à l'étape 0.6", url: "https://github.com/k3s-io/k3s/releases/tag/v1.37.1%2Bk3s1" },
-            { label: "Documentation k3s — installation à partir des images", url: "https://docs.k3s.io/installation/airgap" },
+            { label: "Étape 8 — le fichier du site Congo Logistique", url: "docs/clc3111/congo-logistique.yaml" },
             { label: "Documentation Kubernetes en français", url: "https://kubernetes.io/fr/docs/" }
           ],
           errata: [],

@@ -1,0 +1,130 @@
+# =====================================================================
+#  Congo Logistique — application web de démonstration (CLC3111)
+#  Affiche le Pod et le nœud qui ont servi la page.
+#  Déploiement :  kubectl apply -f congo-logistique.yaml
+#  Suppression :  kubectl delete -f congo-logistique.yaml
+# =====================================================================
+
+# 1) ConfigMap : la page web (modèle nginx, les ${...} sont remplis au démarrage du Pod)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: congo-logistique-page
+data:
+  default.conf.template: |
+    server {
+      listen 80;
+      default_type text/html;
+      add_header Cache-Control "no-store";
+      location = /favicon.ico { return 204; }
+      location / {
+        return 200 '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+    <meta http-equiv="refresh" content="3"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Congo Logistique</title>
+    <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b4f8a;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .carte{background:#fff;color:#10131a;border-radius:14px;padding:32px 40px;max-width:560px;width:90%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+    h1{margin:0 0 4px;color:#0b4f8a;font-size:30px}
+    p.sous{margin:0 0 24px;color:#5a6170}
+    table{width:100%;border-collapse:collapse;font-size:17px}
+    td{padding:10px 0;border-bottom:1px solid #dde1e8}
+    td.v{text-align:right;font-family:Consolas,monospace;font-weight:bold;color:#c1121f}
+    p.note{margin:20px 0 0;font-size:13px;color:#5a6170}
+    </style></head><body><div class="carte">
+    <h1>Congo Logistique</h1>
+    <p class="sous">Suivi des colis Brazzaville – Pointe-Noire</p>
+    <table>
+    <tr><td>Page servie par le Pod</td><td class="v">${POD_NAME}</td></tr>
+    <tr><td>Adresse du Pod</td><td class="v">${POD_IP}</td></tr>
+    <tr><td>Sur le nœud</td><td class="v">${NODE_NAME}</td></tr>
+    </table>
+    <p class="note">La page se recharge toutes les 3 secondes : observez le Pod et le nœud changer.</p>
+    </div></body></html>';
+      }
+    }
+---
+# 2) Deployment : 3 copies du serveur web
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: congo-logistique
+  labels:
+    app: congo-logistique
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: congo-logistique
+  template:
+    metadata:
+      labels:
+        app: congo-logistique
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          volumeMounts:
+            - name: page
+              mountPath: /etc/nginx/templates
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+      volumes:
+        - name: page
+          configMap:
+            name: congo-logistique-page
+---
+# 3) Service : une adresse fixe devant les 3 copies
+apiVersion: v1
+kind: Service
+metadata:
+  name: congo-logistique
+spec:
+  selector:
+    app: congo-logistique
+  ports:
+    - port: 80
+      targetPort: 80
+---
+# 4) Ingress : l'entrée web, via Traefik (installé par k3s)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: congo-logistique
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: congo-logistique
+                port:
+                  number: 80
