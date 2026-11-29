@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours et TD — Clevy AMEGBOH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, précis, celui d'un enseignant ingénieur.
+   IDEA: la fiche de TD imprimée, avec sa cote et son tampon de dates.
+   PICTURE: la feuille avec son QR qui renvoie vers le téléphone ; puis les fiches elles-mêmes.
+   COLOUR and TYPE: blanc, encre, bleu de Prusse dominant, carmin pour l'échéance ; Literata.
+   LAYOUT: bandeau bleu pleine largeur, puis colonne de fiches ; empilé sous 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#5a6170,#9aa1ae);
+--line:light-dark(#dde1e8,#262c36);--card:light-dark(#ffffff,#151a22);--pr:#0b4f8a;--prd:light-dark(#0b4f8a,#5aa0de);
+--car:light-dark(#c1121f,#ff5a65);--band:light-dark(#0b4f8a,#0a2c4d);--soft:light-dark(#f3f6fa,#121821)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;overflow-x:clip}
+a{color:var(--prd)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--car);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+header a{color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.crumb{font-size:14px;opacity:.85;margin:0 0 10px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;font-weight:600;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:600;margin:0 0 14px}
+h3{font-size:19px;line-height:1.3;font-weight:600;margin:0}
+.lead{font-size:17px;max-width:60ch;margin:0;opacity:.95}
+.illu{width:100%;max-width:380px;justify-self:end;aspect-ratio:380/260}
+.search{margin:22px 0 0;display:flex;gap:8px;max-width:520px}
+.search input{flex:1;font:16px Literata,serif;padding:11px 14px;border-radius:8px;border:0;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.fiche{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;text-decoration:none;color:inherit;position:relative;transition:transform .15s,box-shadow .15s}
+a.fiche:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgb(11 79 138/.14)}
+.cote{font-size:13px;color:var(--prd);font-weight:600;letter-spacing:.02em}
+.meta{font-size:14px;color:var(--mute);margin:8px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.vide{color:var(--mute);font-style:italic}
+.td-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.tampon{font-size:13px;text-align:right;white-space:nowrap;color:var(--mute)}
+.tampon b{display:block;color:var(--car);font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:20px}
+.box h2{font-size:20px}
+ul.clean{margin:0;padding-left:20px}ul.clean li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;background:var(--pr);color:#fff;text-decoration:none;font:600 16px Literata,serif;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--prd);border:1px solid var(--prd)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.dates div{background:rgb(255 255 255/.1);border-radius:8px;padding:10px 12px;font-size:14px}
+.dates strong{display:block;font-size:17px;white-space:nowrap}
+.err{border-left:3px solid var(--car);padding:6px 0 6px 12px;margin:10px 0}
+.err small{color:var(--mute)}
+.lock{color:var(--mute)}
+.qr{background:#fff;border-radius:8px;padding:12px;width:100%;max-width:220px;aspect-ratio:1}
+.qr svg{width:100%;height:100%;display:block}
+.url{font-size:13px;word-break:break-all;color:var(--mute);margin:10px 0}
+.param label{display:block;font-size:14px;margin-bottom:6px}
+.param input{width:100%;font:16px Literata,serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.note{font-size:13px;color:var(--mute)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:800px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}.illu{justify-self:start;max-width:300px}.dates{grid-template-columns:minmax(0,1fr)}.td-row{grid-template-columns:minmax(0,1fr)}.tampon{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header.band{background:none;color:#000}header a{color:#000}.btns,.search,.illu{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap" id="head"></div></header>
+<main class="band"><div class="wrap" id="main"></div></main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="qrcode.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
