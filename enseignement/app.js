@@ -65,7 +65,7 @@ function accueil() {
         <div class="cote">${esc(c.code)} · ${esc(c.niveau)}</div>
         <h3>${esc(c.titre)}</h3>
         <p class="meta">${esc(c.resume)}</p>
-        <div class="tags"><span class="tag">${c.tds.length ? c.tds.length + " TD" : "TD à venir"}</span></div>
+        <div class="tags"><span class="tag">${(n => n ? n + " TD" : "TD à venir")(c.tds.filter(t => !t.publie || today() >= t.publie).length)}</span></div>
       </a>`).join("")}</div>` : `<p class="vide">Aucun cours ne correspond à « ${esc(q)} ».</p>`);
   };
   $("f").onsubmit = e => e.preventDefault();
@@ -74,16 +74,25 @@ function accueil() {
 }
 
 function cours(c) {
-  document.title = c.titre + " — " + E.nom;
+  document.title = c.code + " — " + c.titre;
+  const tdsVis = (c.tds || []).filter(t => !t.publie || today() >= t.publie);
   $("head").innerHTML = `<p class="crumb"><a href="#">${esc(EC.sigle)} — tous les cours</a> › ${esc(c.code)}</p>
     <h1>${esc(c.titre)}</h1><p class="lead">${esc(c.resume)}</p>
-    <div class="tags">${[c.niveau,c.environnement].filter(Boolean).map(e=>`<span class="tag" style="background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.25)">${esc(e)}</span>`).join("")}</div>`;
-  $("main").innerHTML = `<h2>Travaux dirigés</h2>` + (c.tds.length ? `<div style="display:grid;gap:14px">${c.tds.map((t,i) => `
+    <div class="tags">${[c.code,c.niveau,c.semestre,c.environnement].filter(Boolean).map(e=>`<span class="tag" style="background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.25)">${esc(e)}</span>`).join("")}</div>`;
+  const tds = `<div class="box"><h2>Travaux dirigés et missions de TP</h2>` + (tdsVis.length ? `<div style="display:grid;gap:14px">${tdsVis.map(t => `
     <a class="fiche td-row" href="#${esc(c.id)}-${esc(t.id)}">
       <div><div class="cote">${esc(c.code)}-${esc(t.id.toUpperCase())}</div><h3>${esc(t.titre)}</h3>
       <p class="meta">${esc(t.duree)} · ${t.objectifs.length} objectifs${t.errata.length ? ` · <span style="color:var(--car)">${t.errata.length} correction d'énoncé</span>` : ""}</p></div>
       <div class="tampon">Remise<b>${fdate(t.remise)}</b></div>
-    </a>`).join("")}</div>` : `<p class="vide">Les sujets de ce cours seront publiés ici au fil des séances.</p>`);
+    </a>`).join("")}</div>` : `<p class="vide" style="margin:0">Les sujets seront publiés ici au fil des séances.</p>`) + `</div>`;
+  const plan = (c.chapitres || []).length ? `<div class="box"><h2>Plan du cours</h2>${c.chapitres.map(ch => `
+    <details class="chap"><summary>${esc(ch.titre)}</summary><ul class="clean">${ch.sections.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></details>`).join("")}</div>` : "";
+  const liste = (t, xs) => xs && xs.length ? `<h3 style="font-size:16px;margin:16px 0 6px">${t}</h3><ul class="clean">${xs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const fiche = (c.objectif || c.volume || (c.prerequis||[]).length || (c.evaluation||[]).length) ? `<div class="box"><h2>Fiche du cours</h2>
+    ${c.objectif ? `<p style="margin:0">${esc(c.objectif)}</p>` : ""}
+    ${c.volume ? `<h3 style="font-size:16px;margin:16px 0 6px">Volume horaire</h3><p style="margin:0">${esc(c.volume)}</p>` : ""}
+    ${liste("Prérequis", c.prerequis)}${liste("Évaluation", c.evaluation)}</div>` : "";
+  $("main").innerHTML = `<div class="cols"><div>${tds}${plan}</div><aside>${fiche}</aside></div>`;
 }
 
 function td(c, t) {
@@ -128,7 +137,7 @@ function td(c, t) {
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const c = S.cours.find(x => h === x.id || h.startsWith(x.id + "-"));
-  const t = c && c.tds.find(x => h === c.id + "-" + x.id);
+  const t = c && c.tds.find(x => h === c.id + "-" + x.id && (!x.publie || today() >= x.publie));
   if (t) td(c, t); else if (c && h === c.id) cours(c); else accueil();
   $("foot").innerHTML = foot();
   window.scrollTo(0, 0);

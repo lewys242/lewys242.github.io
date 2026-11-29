@@ -111,7 +111,32 @@ window.SITE = {
         { titre: "Chapitre 7 — Outillage et diagnostic", sections: ["Helm, le gestionnaire de paquets", "Une méthode de diagnostic", "Les quatre commandes du diagnostic", "Les pannes courantes"] },
         { titre: "Chapitre 8 — Automatiser l'infrastructure et les déploiements", sections: ["L'infrastructure décrite par le code", "Git, Terraform et Ansible", "La chaîne complète", "Déploiement continu et GitOps, en aperçu"] }
       ],
-      tds: []
+      tds: [
+        {
+          id: "tp1",
+          titre: "TP n°1 — Prendre en main un cluster Kubernetes",
+          publie: "2026-11-29",
+          remise: "",            // date de remise du compte rendu, ex. "2026-12-10"
+          duree: "",             // ex. "4 h"
+          objectifs: [
+            "Vérifier qu'un cluster Kubernetes fonctionne",
+            "Savoir à quel cluster vous parlez (le contexte)",
+            "Retrouver les composants du cluster vus en cours",
+            "Lancer une petite application de test",
+            "Observer la réconciliation : Kubernetes corrige seul l'écart entre ce qu'on veut et ce qui existe"
+          ],
+          pdf: "docs/clc3111/tp1.pdf",
+          ressources: [
+            { label: "Ubuntu Server 24.04 LTS (image ISO)", url: "https://ubuntu.com/download/server" },
+            { label: "VirtualBox", url: "https://www.virtualbox.org/wiki/Downloads" },
+            { label: "Documentation k3s", url: "https://docs.k3s.io/" },
+            { label: "Documentation Kubernetes en français", url: "https://kubernetes.io/fr/docs/" }
+          ],
+          errata: [],
+          corrige: null,
+          parametres: null       // plan d'adressage identique pour toute la classe
+        }
+      ]
     }
   ]
 };
