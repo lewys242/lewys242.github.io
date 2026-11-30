@@ -174,7 +174,7 @@ window.SITE = {
             "Observer la réconciliation : Kubernetes corrige seul l'écart entre ce qu'on veut et ce qui existe",
             "Publier le site Congo Logistique et le voir dans le navigateur"
           ],
-          pdf: "docs/clc3111/tp1.pdf?v=20261129k",
+          pdf: "docs/clc3111/tp1.pdf?v=20261130a",
           ressources: [
             { label: "PC Windows — VirtualBox 7 (lien « Windows hosts »)", url: "https://www.virtualbox.org/wiki/Downloads" },
             { label: "PC Windows — Ubuntu Server LTS (image ISO)", url: "https://ubuntu.com/download/server" },
