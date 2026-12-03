@@ -22,15 +22,6 @@ window.SITE = {
 
   cours: [
     {
-      id: "admreseau",
-      code: "MIAGE",
-      titre: "Administration réseaux sous Linux",
-      niveau: "Licence",
-      environnement: "Debian 13",
-      resume: "Services réseau sous Linux : adressage, routage, DHCP, DNS, pare-feu.",
-      tds: []
-    },
-    {
       id: "adminlinux",
       code: "LINUX",          // à remplacer par le code du cours dans les références ULC
       titre: "Administration des systèmes Linux",
