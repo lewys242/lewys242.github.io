@@ -114,6 +114,27 @@ window.SITE = {
           corrige: null,
           parametres: null
         },
+        {
+          id: "td02",
+          titre: "TD n°2 — Synthèse du chapitre 2 : utilisateurs, groupes et permissions",
+          publie: "2026-12-11",
+          remise: "",            // TD de synthèse non noté
+          duree: "1 h 30",
+          objectifs: [
+            "Lire les comptes d'un système (UID, groupes, /etc/passwd) et repérer les comptes de service",
+            "Créer des utilisateurs et un groupe, puis ajouter un utilisateur à un groupe",
+            "Lire et modifier les permissions avec chmod, en lettres et en octal",
+            "Changer le propriétaire avec chown et reconnaître les bits SUID, SGID et sticky",
+            "Donner un droit précis à une personne avec une ACL, puis déléguer une commande avec sudo"
+          ],
+          pdf: "docs/inf2211/td02.pdf?v=20261211a",
+          ressources: [
+            { label: "Support de cours — chapitre 2", url: "docs/inf2211/support-de-cours.pdf?v=20261129k" }
+          ],
+          errata: [],
+          corrige: null,
+          parametres: null
+        },
         /* MODÈLE DE TD — copier ce bloc (sans les lignes de commentaire) pour publier un TD :
         {
           id: "td01",
