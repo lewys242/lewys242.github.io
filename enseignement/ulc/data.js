@@ -62,20 +62,22 @@ window.SITE = {
       tds: [
         {
           id: "td02",
-          titre: "TD n°2 — Installer et configurer un serveur DHCP",
-          publie: "2026-12-03",
+          titre: "TD n°2 — Installer un serveur DHCP en mode graphique",
+          publie: "2026-12-15",
           remise: "",            // date de remise à renseigner
           duree: "1 h 30",
           objectifs: [
-            "Installer le rôle Serveur DHCP sur Windows Server",
-            "Créer une étendue avec une exclusion et ses options (passerelle, DNS, domaine)",
+            "Installer le rôle Serveur DHCP avec l'assistant Ajout de rôles et de fonctionnalités",
+            "Terminer la configuration post-installation du rôle",
+            "Créer une étendue avec une exclusion et ses options (passerelle, DNS, domaine) dans la console DHCP",
             "Vérifier qu'un client reçoit sa configuration et lire un bail",
             "Créer une réservation pour donner toujours la même adresse à une machine",
-            "Refaire toute la configuration en PowerShell"
+            "Désactiver et réactiver une étendue, et lire ses statistiques"
           ],
-          pdf: "docs/admwindows/td02.pdf?v=20261203a",
+          pdf: "docs/admwindows/td02_graphique.pdf?v=20261215a",
           ressources: [
-            { label: "VirtualBox — téléchargements", url: "https://www.virtualbox.org/wiki/Downloads" }
+            { label: "VirtualBox — téléchargements", url: "https://www.virtualbox.org/wiki/Downloads" },
+            { label: "Version PowerShell du TD n°2", url: "docs/admwindows/td02.pdf?v=20261203a" }
           ],
           errata: [],
           corrige: null,
