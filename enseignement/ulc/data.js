@@ -74,10 +74,9 @@ window.SITE = {
             "Créer une réservation pour donner toujours la même adresse à une machine",
             "Désactiver et réactiver une étendue, et lire ses statistiques"
           ],
-          pdf: "docs/admwindows/td02_graphique.pdf?v=20261215a",
+          pdf: "docs/admwindows/td02.pdf?v=20261215b",
           ressources: [
-            { label: "VirtualBox — téléchargements", url: "https://www.virtualbox.org/wiki/Downloads" },
-            { label: "Version PowerShell du TD n°2", url: "docs/admwindows/td02.pdf?v=20261203a" }
+            { label: "VirtualBox — téléchargements", url: "https://www.virtualbox.org/wiki/Downloads" }
           ],
           errata: [],
           corrige: null,
