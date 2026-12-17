@@ -47,6 +47,26 @@ window.SITE = {
           errata: [],
           corrige: null,
           parametres: null
+        },
+        {
+          id: "td02",
+          titre: "TD n°2 — Synthèse du chapitre 2 : utilisateurs, groupes et permissions",
+          publie: "2026-12-17",
+          remise: "",            // TD de synthèse non noté
+          duree: "1 h 30",
+          objectifs: [
+            "Lire les comptes et repérer UID, groupe principal, répertoire et shell",
+            "Créer des comptes et un groupe, gérer groupes principal et secondaires",
+            "Lire et modifier les permissions avec chmod (lettres et octal)",
+            "Changer le propriétaire avec chown et reconnaître les bits SUID, SGID et sticky",
+            "Donner un droit précis à une personne avec une ACL",
+            "Élever ses privilèges avec sudo et limiter un compte avec visudo"
+          ],
+          pdf: "docs/adminlinux/td02.pdf?v=20261217a",
+          ressources: [],
+          errata: [],
+          corrige: null,
+          parametres: null
         }
       ]
     },
